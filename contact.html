@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>संपर्क करें | DIGITAL SEVA HUB</title>
+  <meta name="description" content="DIGITAL SEVA HUB से संपर्क करें। ऑनलाइन सेवाओं, आवेदन और डिजिटल सहायता के लिए WhatsApp या संपर्क फॉर्म का उपयोग करें।">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .contact-container {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+
+    .contact-hero {
+      background: linear-gradient(120deg, #0b2850, #168447);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      border-radius: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    .contact-card h3 {
+      color: #0b2850;
+      margin-top: 0;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: #168447;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 7px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .contact-form {
+      margin-top: 25px;
+      background: white;
+      padding: 22px;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-note {
+      background: #fff7e8;
+      border-left: 4px solid #f58220;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <h2>DIGITAL SEVA HUB</h2>
+    <p>आपकी डिजिटल सेवाओं का भरोसेमंद केंद्र</p>
+
+    <nav>
+      <a href="index.html">होम</a>
+      <a href="about.html">हमारे बारे में</a>
+      <a href="services.html">सर्विसेज</a>
+      <a href="schemes.html">सरकारी योजनाएं</a>
+      <a href="jobs.html">नौकरियां</a>
+      <a href="contact.html">संपर्क</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contact-container">
+
+  <section class="contact-hero">
+    <h1>हमसे संपर्क करें</h1>
+    <p>आपकी सहायता के लिए DIGITAL SEVA HUB हमेशा तैयार है।</p>
+  </section>
+
+  <section class="contact-grid">
+
+    <div class="contact-card">
+      <h3>WhatsApp सहायता</h3>
+      <p>अपने आवेदन या किसी भी डिजिटल सेवा के लिए सीधे WhatsApp पर बात करें।</p>
+      <p><strong>नंबर:</strong> +91 8770024568</p>
+      <a class="contact-button"
+         href="https://wa.me/918770024568"
+         target="_blank" rel="noopener">
+        WhatsApp पर बात करें
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h3>ऑनलाइन सेवाएं</h3>
+      <p>सरकारी फॉर्म, प्रमाण पत्र, PAN, दस्तावेज और अन्य डिजिटल सेवाओं की जानकारी प्राप्त करें।</p>
+      <a class="contact-button" href="services.html">सभी सेवाएं देखें</a>
+    </div>
+
+    <div class="contact-card">
+      <h3>आवेदन की स्थिति</h3>
+      <p>अपने आवेदन की स्थिति जानने के लिए ट्रैकिंग पेज पर जाएं।</p>
+      <a class="contact-button" href="track.html">आवेदन ट्रैक करें</a>
+    </div>
+
+  </section>
+
+  <section class="contact-form">
+    <h2>WhatsApp पर संदेश भेजें</h2>
+    <p>नीचे अपनी सामान्य जानकारी भरें। आपका संदेश WhatsApp में तैयार हो जाएगा।</p>
+
+    <form id="contactForm">
+
+      <label for="customerName">आपका नाम</label>
+      <input type="text" id="customerName"
+             placeholder="अपना पूरा नाम लिखें" required>
+
+      <label for="customerMobile">मोबाइल नंबर</label>
+      <input type="tel" id="customerMobile"
+             placeholder="10 अंकों का मोबाइल नंबर"
+             pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+      <label for="serviceType">किस सेवा के लिए संपर्क करना चाहते हैं?</label>
+      <select id="serviceType" required>
+        <option value="">सेवा चुनें</option>
+        <option>Aadhaar सेवा</option>
+        <option>PAN कार्ड</option>
+        <option>आय / जाति / निवास प्रमाण पत्र</option>
+        <option>सरकारी नौकरी / फॉर्म</option>
+        <option>सरकारी योजना</option>
+        <option>ऑनलाइन आवेदन</option>
+        <option>अन्य सेवा</option>
+      </select>
+
+      <label for="customerMessage">आपका संदेश</label>
+      <textarea id="customerMessage"
+                placeholder="अपनी समस्या या जानकारी लिखें..."
+                required></textarea>
+
+      <button class="contact-button" type="submit">
+        WhatsApp पर संदेश भेजें
+      </button>
+
+    </form>
+  </section>
+
+  <div class="contact-note">
+    <strong>महत्वपूर्ण:</strong>
+    इस फॉर्म से आपका संदेश WhatsApp में खुलेगा। संदेश भेजने के लिए आपको WhatsApp में स्वयं Send दबाना होगा। यह फॉर्म अभी वेबसाइट के डेटाबेस में जानकारी सेव नहीं करता।
+    OTP, UPI PIN, बैंक पासवर्ड या अन्य गोपनीय जानकारी यहां न लिखें।
+  </div>
+
+  <section class="contact-card" style="margin-top:22px;">
+    <h2>हमारी जानकारी</h2>
+    <p><strong>संस्था का नाम:</strong> DIGITAL SEVA HUB</p>
+    <p><strong>क्षेत्र:</strong> बैतूल, मध्य प्रदेश</p>
+    <p><strong>WhatsApp:</strong> +91 8770024568</p>
+    <p><strong>सेवा:</strong> ऑनलाइन आवेदन एवं डिजिटल सहायता</p>
+    <p><strong>समय:</strong> संपर्क करके सेवा का समय पता करें।</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h3>DIGITAL SEVA HUB</h3>
+    <p>सभी डिजिटल सेवाएं एक ही स्थान पर</p>
+
+    <p>
+      <a href="index.html">होम</a> |
+      <a href="services.html">सर्विसेज</a> |
+      <a href="jobs.html">नौकरियां</a> |
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+
+    <p>© <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/918770024568"
+   target="_blank"
+   rel="noopener"
+   style="position:fixed;right:16px;bottom:18px;background:#168447;color:white;padding:13px 17px;border-radius:30px;text-decoration:none;z-index:999;">
+  WhatsApp
+</a>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const service = document.getElementById("serviceType").value;
+    const message = document.getElementById("customerMessage").value.trim();
+
+    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+      alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+      return;
+    }
+
+    const whatsappMessage =
+      "नमस्ते DIGITAL SEVA HUB,%0A%0A" +
+      "मेरा नाम: " + encodeURIComponent(name) + "%0A" +
+      "मोबाइल नंबर: " + encodeURIComponent(mobile) + "%0A" +
+      "सेवा: " + encodeURIComponent(service) + "%0A" +
+      "संदेश: " + encodeURIComponent(message);
+
+    const whatsappURL =
+      "https://wa.me/918770024568?text=" + whatsappMessage;
+
+    window.open(whatsappURL, "_blank");
+  });
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
