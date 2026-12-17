@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | DIGITAL SEVA HUB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .customer-layout {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 20px;
+    }
+
+    .customer-sidebar {
+      background: #0b2850;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      height: fit-content;
+    }
+
+    .customer-sidebar h2 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .customer-sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 7px;
+      margin: 5px 0;
+    }
+
+    .customer-sidebar a:hover { background: #168447; }
+
+    .customer-main { min-width: 0; }
+
+    .customer-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .customer-heading h1 {
+      font-size: 25px;
+      margin: 0;
+    }
+
+    .customer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .customer-card, .customer-section {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 17px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #00000008;
+    }
+
+    .customer-card p { color: #64748b; margin: 5px 0; }
+    .customer-card h2 { color: #0b2850; margin: 5px 0; }
+
+    .customer-section h2 {
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    .customer-form {
+      display: grid;
+      gap: 12px;
+      max-width: 650px;
+    }
+
+    .customer-form input,
+    .customer-form select,
+    .customer-form textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    .customer-services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .service-option {
+      display: block;
+      text-decoration: none;
+      background: #f1f5f9;
+      color: #0b2850;
+      padding: 15px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .service-option:hover { background: #e0f2e9; }
+
+    .customer-table-wrap { overflow-x: auto; }
+
+    .customer-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+    }
+
+    .customer-table th, .customer-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .customer-table th { background: #f1f5f9; }
+
+    .customer-note {
+      background: #fff7e8;
+      border-left: 4px solid #f58220;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .whatsapp-link {
+      display: inline-block;
+      background: #168447;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media(max-width: 850px) {
+      .customer-layout { grid-template-columns: 1fr; }
+      .customer-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+      }
+      .customer-sidebar h2 { grid-column: 1 / -1; }
+      .customer-stats { grid-template-columns: repeat(2, 1fr); }
+      .customer-services { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 420px) {
+      .customer-services { grid-template-columns: 1fr; }
+      .customer-heading h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">DIGITAL SEVA HUB</a>
+    <p>Customer Account & Services</p>
+  </div>
+</header>
+
+<div class="customer-layout">
+
+  <aside class="customer-sidebar">
+    <h2>👤 Customer Panel</h2>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#services">🛠️ Our Services</a>
+    <a href="#apply">📝 New Application</a>
+    <a href="#myapplications">📋 My Applications</a>
+    <a href="#documents">📁 My Documents</a>
+    <a href="#payments">💳 Payment History</a>
+    <a href="#profile">👤 My Profile</a>
+    <a href="track.html">🔍 Track Application</a>
+    <a href="contact.html">📞 Contact Us</a>
+    <a href="index.html">🌐 Home Page</a>
+    <a href="login.html">🚪 Login Page</a>
+  </aside>
+
+  <main class="customer-main">
+
+    <div class="customer-heading" id="dashboard">
+      <div>
+        <h1>Welcome, Customer 👋</h1>
+        <p>आपके DIGITAL SEVA HUB अकाउंट में आपका स्वागत है।</p>
+      </div>
+      <button type="button" onclick="customerDemo()">My Account</button>
+    </div>
+
+    <div class="customer-note">
+      <strong>Demo Mode:</strong> अभी आपका अकाउंट Database से जुड़ा नहीं है।
+      नीचे दिए गए आँकड़े और आवेदन केवल उदाहरण हैं।
+    </div>
+
+    <section class="customer-stats">
+      <div class="customer-card">
+        <p>Total Applications</p>
+        <h2>03</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+
+      <div class="customer-card">
+        <p>Pending Applications</p>
+        <h2>01</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+
+      <div class="customer-card">
+        <p>Completed Applications</p>
+        <h2>02</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+    </section>
+
+    <section class="customer-section" id="services">
+      <h2>🛠️ Our Online Services</h2>
+      <p>अपनी जरूरत के अनुसार सेवा चुनें।</p>
+
+      <div class="customer-services">
+        <a class="service-option" href="services.html">🪪 Aadhaar Services</a>
+        <a class="service-option" href="services.html">💳 PAN Card Services</a>
+        <a class="service-option" href="services.html">📄 Income Certificate</a>
+        <a class="service-option" href="services.html">🏠 Residence Certificate</a>
+        <a class="service-option" href="services.html">📋 Caste Certificate</a>
+        <a class="service-option" href="services.html">🗳️ Voter ID Services</a>
+        <a class="service-option" href="schemes.html">🌾 Government Schemes</a>
+        <a class="service-option" href="jobs.html">💼 Jobs & Recruitment</a>
+        <a class="service-option" href="services.html">🖨️ Print & PDF Services</a>
+      </div>
+    </section>
+
+    <section class="customer-section" id="apply">
+      <h2>📝 Submit New Application</h2>
+      <p>नई सेवा के लिए अपनी जानकारी भरें।</p>
+
+      <form class="customer-form" id="applicationForm">
+
+        <label for="customerName">पूरा नाम</label>
+        <input id="customerName" type="text" placeholder="अपना पूरा नाम लिखें" required>
+
+        <label for="customerMobile">मोबाइल नंबर</label>
+        <input id="customerMobile" type="tel" inputmode="numeric"
+          maxlength="10" pattern="[6-9][0-9]{9}"
+          placeholder="10 अंकों का मोबाइल नंबर" required>
+
+        <label for="customerEmail">ईमेल (वैकल्पिक)</label>
+        <input id="customerEmail" type="email" placeholder="अपना ईमेल लिखें">
+
+        <label for="customerService">सेवा चुनें</label>
+        <select id="customerService" required>
+          <option value="">सेवा चुनें</option>
+          <option>Aadhaar Service</option>
+          <option>PAN Card</option>
+          <option>Income Certificate</option>
+          <option>Caste Certificate</option>
+          <option>Residence Certificate</option>
+          <option>Voter ID</option>
+          <option>Government Scheme</option>
+          <option>Online Job Form</option>
+          <option>Other Service</option>
+        </select>
+
+        <label for="customerMessage">आवेदन का विवरण</label>
+        <textarea id="customerMessage" rows="4"
+          placeholder="आपको किस काम के लिए आवेदन करना है?"></textarea>
+
+        <button type="submit">Submit Application (Demo)</button>
+      </form>
+
+      <p><small>यह Demo फॉर्म आवेदन को Database में सेव नहीं करता और अभी कोई Tracking ID जारी नहीं करता।</small></p>
+    </section>
+
+    <section class="customer-section" id="myapplications">
+      <h2>📋 My Applications</h2>
+
+      <div class="customer-table-wrap">
+        <table class="customer-table">
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Service</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>DSH-2026-00001</td>
+              <td>PAN Card</td>
+              <td>Under Review</td>
+            </tr>
+
+            <tr>
+              <td>DSH-2026-00002</td>
+              <td>Income Certificate</td>
+              <td>Processing</td>
+            </tr>
+
+            <tr>
+              <td>DSH-2026-00003</td>
+              <td>Online Form</td>
+              <td>Completed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><a href="track.html">अपना आवेदन ट्रैक करें →</a></p>
+    </section>
+
+    <section class="customer-section" id="documents">
+      <h2>📁 My Documents</h2>
+      <p>भविष्य में यहाँ सुरक्षित दस्तावेज अपलोड और डाउनलोड की सुविधा जोड़ी जाएगी।</p>
+      <p><strong>अभी दस्तावेज अपलोड की सुविधा चालू नहीं है।</strong></p>
+    </section>
+
+    <section class="customer-section" id="payments">
+      <h2>💳 Payment History</h2>
+      <p>भुगतान की जानकारी और रसीद देखने का सेक्शन।</p>
+
+      <div class="customer-table-wrap">
+        <table class="customer-table">
+          <thead>
+            <tr>
+              <th>Payment ID</th>
+              <th>Service</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>DEMO-001</td>
+              <td>PAN Card</td>
+              <td>₹0.00</td>
+              <td>Demo Only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="customer-section" id="profile">
+      <h2>👤 My Profile</h2>
+      <p><strong>Name:</strong> Demo Customer</p>
+      <p><strong>Mobile:</strong> Not Connected</p>
+      <p><strong>Account:</strong> Demo Mode</p>
+      <button type="button" onclick="customerDemo()">Edit Profile</button>
+    </section>
+
+    <section class="customer-section">
+      <h2>📞 Need Help?</h2>
+      <p>किसी भी सेवा या आवेदन के लिए हमसे WhatsApp पर संपर्क करें।</p>
+      <a class="whatsapp-link"
+        href="https://wa.me/918770024568?text=Namaste%20Digital%20Seva%20Hub%2C%20mujhe%20madad%20chahiye."
+        target="_blank" rel="noopener">
+        WhatsApp पर संपर्क करें
+      </a>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+  function customerDemo() {
+    alert("यह सुविधा अभी Demo Mode में है। Customer Login और Database जोड़ने के बाद चालू होगी।");
+  }
+
+  document.getElementById("applicationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const service = document.getElementById("customerService").value;
+    const message = document.getElementById("customerMessage").value.trim();
+
+    if (!name || !/^[6-9][0-9]{9}$/.test(mobile) || !service) {
+      alert("कृपया सही नाम, मोबाइल नंबर और सेवा भरें।");
+      return;
+    }
+
+    alert(
+      "Demo Form सफलतापूर्वक भरा गया!\n\n" +
+      "नाम: " + name +
+      "\nमोबाइल: " + mobile +
+      "\nसेवा: " + service +
+      "\n\nध्यान दें: आवेदन Database में सेव नहीं हुआ है।"
+    );
+
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
