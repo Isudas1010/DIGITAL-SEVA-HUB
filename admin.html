@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | DIGITAL SEVA HUB</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+    .admin-sidebar {
+      background: #0b2850;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      height: fit-content;
+    }
+    .admin-sidebar h2 { font-size: 20px; margin-bottom: 18px; }
+    .admin-sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 11px 10px;
+      border-radius: 7px;
+      margin: 5px 0;
+    }
+    .admin-sidebar a:hover { background: #168447; }
+    .admin-main { min-width: 0; }
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .admin-top h1 { font-size: 25px; margin: 0; }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .admin-card, .admin-section {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 17px;
+      box-shadow: 0 2px 8px #00000008;
+    }
+    .admin-card p { color: #64748b; margin: 5px 0; }
+    .admin-card h2 { color: #0b2850; margin: 5px 0; }
+    .admin-section { margin-bottom: 20px; }
+    .admin-section h2 { font-size: 19px; margin-top: 0; }
+    .admin-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .admin-action {
+      display: block;
+      padding: 14px;
+      background: #f1f5f9;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #0b2850;
+      font-weight: 600;
+    }
+    .admin-action:hover { background: #e0f2e9; }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+    .admin-table th, .admin-table td {
+      text-align: left;
+      padding: 11px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .admin-table th { background: #f1f5f9; }
+    .demo-note {
+      background: #fff7e8;
+      border-left: 4px solid #f58220;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    @media(max-width: 850px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .admin-sidebar h2 { grid-column: 1 / -1; }
+      .admin-stats { grid-template-columns: repeat(2, 1fr); }
+      .admin-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 420px) {
+      .admin-actions { grid-template-columns: 1fr; }
+      .admin-top h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">DIGITAL SEVA HUB</a>
+    <p>Admin Management Panel</p>
+  </div>
+</header>
+
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <h2>⚙️ Admin Panel</h2>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#applications">📋 Applications</a>
+    <a href="#customers">👥 Customers</a>
+    <a href="#employees">🧑‍💻 Employees</a>
+    <a href="#services">🛠️ Services</a>
+    <a href="#payments">💳 Payments</a>
+    <a href="#banners">🖼️ Banners & Ads</a>
+    <a href="#offers">🎁 Offers</a>
+    <a href="#reports">📊 Reports</a>
+    <a href="#settings">⚙️ Settings</a>
+    <a href="index.html">🌐 Visit Website</a>
+    <a href="login.html">🚪 Login Page</a>
+  </aside>
+
+  <main class="admin-main">
+
+    <div class="admin-top" id="dashboard">
+      <div>
+        <h1>Welcome, Admin 👋</h1>
+        <p>DIGITAL SEVA HUB Management Dashboard</p>
+      </div>
+      <button type="button" onclick="demoAlert()">Admin Profile</button>
+    </div>
+
+    <div class="demo-note">
+      <strong>Demo Mode:</strong> नीचे दिखाए गए आँकड़े केवल उदाहरण हैं।
+      अभी यह Dashboard Database से जुड़ा नहीं है।
+    </div>
+
+    <section class="admin-stats">
+      <div class="admin-card">
+        <p>Total Applications</p>
+        <h2>125</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+      <div class="admin-card">
+        <p>Total Customers</p>
+        <h2>86</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+      <div class="admin-card">
+        <p>Total Employees</p>
+        <h2>05</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+      <div class="admin-card">
+        <p>Pending Payments</p>
+        <h2>12</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+    </section>
+
+    <section class="admin-section" id="applications">
+      <h2>📋 Application Management</h2>
+      <p>ग्राहकों के आवेदन देखने और उनकी स्थिति मैनेज करने का सेक्शन।</p>
+      <div class="admin-actions">
+        <a class="admin-action" href="track.html">आवेदन ट्रैकिंग</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">नए आवेदन</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Pending आवेदन</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Processing आवेदन</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Completed आवेदन</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Rejected आवेदन</a>
+      </div>
+    </section>
+
+    <section class="admin-section" id="customers">
+      <h2>👥 Customer Management</h2>
+      <p>ग्राहकों की जानकारी, अकाउंट और आवेदन मैनेज करें।</p>
+      <button type="button" onclick="demoAlert()">Customers देखें</button>
+      <button type="button" onclick="demoAlert()">नया Customer</button>
+    </section>
+
+    <section class="admin-section" id="employees">
+      <h2>🧑‍💻 Employee Management</h2>
+      <p>कर्मचारी जोड़ने, काम सौंपने और उनके कार्य की निगरानी का सेक्शन।</p>
+      <button type="button" onclick="demoAlert()">Employees देखें</button>
+      <button type="button" onclick="demoAlert()">नया Employee जोड़ें</button>
+      <p><a href="employee.html">Employee Panel खोलें</a></p>
+    </section>
+
+    <section class="admin-section" id="services">
+      <h2>🛠️ Service Management</h2>
+      <p>नई सेवाएँ, शुल्क और सेवा विवरण मैनेज करने के लिए।</p>
+      <div class="admin-actions">
+        <a class="admin-action" href="services.html">सभी Services</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">नई Service जोड़ें</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Service शुल्क बदलें</a>
+      </div>
+    </section>
+
+    <section class="admin-section" id="payments">
+      <h2>💳 Payment Management</h2>
+      <p>ग्राहकों के UPI भुगतान और रसीद की जाँच करें।</p>
+      <button type="button" onclick="demoAlert()">Pending Payments</button>
+      <button type="button" onclick="demoAlert()">Payment History</button>
+      <p>भुगतान की पुष्टि बैंक/UPI रिकॉर्ड से जाँचने के बाद ही करें।</p>
+    </section>
+
+    <section class="admin-section" id="banners">
+      <h2>🖼️ Banner & Advertisement Management</h2>
+      <p>होम पेज पर विज्ञापन और बैनर लगाने का सेक्शन।</p>
+      <button type="button" onclick="demoAlert()">नया Banner जोड़ें</button>
+      <button type="button" onclick="demoAlert()">Advertisements मैनेज करें</button>
+    </section>
+
+    <section class="admin-section" id="offers">
+      <h2>🎁 Offers Management</h2>
+      <p>नई छूट, ऑफर और प्रमोशन मैनेज करें।</p>
+      <button type="button" onclick="demoAlert()">नया Offer जोड़ें</button>
+      <button type="button" onclick="demoAlert()">Offers देखें</button>
+    </section>
+
+    <section class="admin-section" id="reports">
+      <h2>📊 Reports</h2>
+      <div class="admin-actions">
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Application Report</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Payment Report</a>
+        <a class="admin-action" href="#" onclick="demoAlert();return false;">Employee Report</a>
+      </div>
+    </section>
+
+    <section class="admin-section" id="settings">
+      <h2>⚙️ Website Settings</h2>
+      <p>वेबसाइट का नाम, संपर्क, WhatsApp और अन्य सेटिंग्स।</p>
+      <p><strong>WhatsApp:</strong> +91 8770024568</p>
+      <button type="button" onclick="demoAlert()">Settings खोलें</button>
+    </section>
+
+    <section class="admin-section">
+      <h2>📌 Recent Applications (Demo)</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Service</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DSH-2026-00001</td>
+              <td>PAN Card</td>
+              <td>Under Review</td>
+            </tr>
+            <tr>
+              <td>DSH-2026-00002</td>
+              <td>Income Certificate</td>
+              <td>Processing</td>
+            </tr>
+            <tr>
+              <td>DSH-2026-00003</td>
+              <td>Online Form</td>
+              <td>Completed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  function demoAlert() {
+    alert("यह सुविधा अभी Demo Mode में है। Database और Admin Authentication जोड़ने के बाद चालू होगी।");
+  }
+</script>
+</body>
+</html>
