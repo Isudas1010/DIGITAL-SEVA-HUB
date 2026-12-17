@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | DIGITAL SEVA HUB</title>
+  <meta name="description" content="DIGITAL SEVA HUB Admin, Employee और Customer Login Portal.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    .login-container {
+      max-width: 480px;
+      margin: 35px auto;
+      padding: 15px;
+    }
+
+    .login-header {
+      background: linear-gradient(120deg,#0b2850,#168447);
+      color: white;
+      padding: 28px 18px;
+      border-radius: 14px 14px 0 0;
+      text-align: center;
+    }
+
+    .login-header h1 {
+      margin: 0 0 8px;
+    }
+
+    .login-box {
+      background: white;
+      padding: 25px;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 5px 18px #00000012;
+    }
+
+    .role-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .role-button {
+      padding: 12px 5px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .role-button.active {
+      background: #0b2850;
+      color: white;
+      border-color: #0b2850;
+    }
+
+    .login-form label {
+      display: block;
+      margin: 13px 0 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    .login-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: #168447;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-message {
+      display: none;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 7px;
+      background: #fff7e8;
+      color: #765000;
+    }
+
+    .login-links {
+      text-align: center;
+      margin-top: 20px;
+      line-height: 2;
+    }
+
+    .login-links a {
+      color: #0b2850;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-note {
+      background: #fff7e8;
+      border-left: 4px solid #f58220;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #0b2850;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container" style="text-align:center;padding:12px;">
+    <h2>DIGITAL SEVA HUB</h2>
+    <p>आपकी डिजिटल सेवाओं का भरोसेमंद केंद्र</p>
+  </div>
+</header>
+
+<main class="login-container">
+
+  <section class="login-header">
+    <h1>Welcome Back!</h1>
+    <p>DIGITAL SEVA HUB Login Portal</p>
+  </section>
+
+  <section class="login-box">
+
+    <h2 style="text-align:center;">अपने अकाउंट में लॉगिन करें</h2>
+
+    <p style="text-align:center;color:#666;">
+      कृपया अपना अकाउंट प्रकार चुनें।
+    </p>
+
+    <div class="role-options">
+
+      <button type="button"
+              class="role-button active"
+              data-role="customer">
+        Customer
+      </button>
+
+      <button type="button"
+              class="role-button"
+              data-role="employee">
+        Employee
+      </button>
+
+      <button type="button"
+              class="role-button"
+              data-role="admin">
+        Admin
+      </button>
+
+    </div>
+
+    <form id="loginForm" class="login-form">
+
+      <label for="email">ईमेल एड्रेस</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="अपना ईमेल लिखें"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">पासवर्ड</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="अपना पासवर्ड लिखें"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" class="login-submit">
+        Login करें
+      </button>
+
+    </form>
+
+    <div id="loginMessage" class="login-message" role="status">
+      लॉगिन सिस्टम अभी सेटअप नहीं हुआ है।
+    </div>
+
+    <div class="login-links">
+      <a href="register.html">नया अकाउंट बनाएँ</a>
+      <br>
+      <a href="forgot-password.html">पासवर्ड भूल गए?</a>
+    </div>
+
+  </section>
+
+  <div class="login-note">
+    <strong>सुरक्षा सूचना:</strong>
+    अपना पासवर्ड किसी के साथ साझा न करें।
+    Admin और Employee अकाउंट केवल अधिकृत व्यक्ति को दिए जाने चाहिए।
+    यह पेज अभी वास्तविक लॉगिन नहीं करता।
+  </div>
+
+  <a href="index.html" class="home-link">
+    ← होम पेज पर वापस जाएँ
+  </a>
+
+</main>
+
+<footer>
+  <div class="container" style="text-align:center;padding:18px;">
+    <h3>DIGITAL SEVA HUB</h3>
+    <p>सभी डिजिटल सेवाएं एक ही स्थान पर</p>
+    <p>© <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  let selectedRole = "customer";
+
+  const roleButtons = document.querySelectorAll(".role-button");
+
+  roleButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+      roleButtons.forEach(function(item) {
+        item.classList.remove("active");
+      });
+
+      this.classList.add("active");
+      selectedRole = this.dataset.role;
+    });
+  });
+
+  document.getElementById("loginForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const message = document.getElementById("loginMessage");
+
+      if (!email || !password) {
+        message.textContent = "कृपया ईमेल और पासवर्ड भरें।";
+      } else {
+        message.textContent =
+          selectedRole.toUpperCase() +
+          " लॉगिन अभी सक्रिय नहीं है। Supabase Authentication सेटअप करना बाकी है।";
+      }
+
+      message.style.display = "block";
+    });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
