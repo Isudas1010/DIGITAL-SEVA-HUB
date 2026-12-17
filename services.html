@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DIGITAL SEVA HUB की डिजिटल सेवाएँ - आधार, PAN, प्रमाणपत्र, वोटर ID, शिक्षा, नौकरी और अन्य ऑनलाइन सेवाएँ।">
+  <title>All Services | DIGITAL SEVA HUB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">DSH</span>
+      <span>
+        <strong>DIGITAL SEVA HUB</strong>
+        <small>आपकी डिजिटल सेवाएँ, अब ऑनलाइन</small>
+      </span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="index.html">होम</a>
+      <a href="about.html">हमारे बारे में</a>
+      <a href="services.html">सर्विसेज</a>
+      <a href="index.html#updates">अपडेट</a>
+      <a href="contact.html">संपर्क</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <span>OUR DIGITAL SERVICES</span>
+      <h1>हमारी सभी सेवाएँ</h1>
+      <p>अपनी जरूरत के अनुसार डिजिटल सेवा चुनें।</p>
+      <a href="index.html">Home</a> / Services
+    </section>
+
+    <!-- SEARCH -->
+    <section class="section">
+      <div class="section-heading">
+        <span>FIND A SERVICE</span>
+        <h2>अपनी सेवा खोजें</h2>
+        <p>सेवा का नाम लिखकर खोजें।</p>
+      </div>
+
+      <input
+        type="search"
+        id="serviceSearch"
+        class="service-search"
+        placeholder="जैसे Aadhaar, PAN, जाति प्रमाण पत्र..."
+        aria-label="सेवा खोजें"
+      >
+
+      <p id="searchMessage" aria-live="polite"></p>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services-section">
+
+      <!-- AADHAAR -->
+      <div class="service-category">
+        <h2>🪪 आधार कार्ड सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>🪪</span>
+            <h3>e-Aadhaar डाउनलोड</h3>
+            <p>आधार कार्ड की डिजिटल कॉपी डाउनलोड करने की सहायता।</p>
+            <p><strong>आवश्यकता:</strong> अधिकृत पहचान और OTP आधारित प्रक्रिया।</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener">आधिकारिक UIDAI वेबसाइट ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📮</span>
+            <h3>Aadhaar PVC Card</h3>
+            <p>PVC आधार कार्ड ऑर्डर करने की जानकारी।</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📱</span>
+            <h3>मोबाइल नंबर अपडेट</h3>
+            <p>आधार में मोबाइल नंबर अपडेट करने की प्रक्रिया की जानकारी।</p>
+            <p>यह सेवा निर्धारित अधिकृत केंद्र पर ही उपलब्ध होती है।</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI वेबसाइट ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>🏠</span>
+            <h3>पता अपडेट</h3>
+            <p>आधार में पता बदलने की प्रक्रिया और दस्तावेजों की जानकारी।</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI वेबसाइट ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- PAN -->
+      <div class="service-category">
+        <h2>💳 PAN Card सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>💳</span>
+            <h3>नया PAN Card</h3>
+            <p>नए PAN कार्ड आवेदन की जानकारी और सहायता।</p>
+            <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax वेबसाइट ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>✏️</span>
+            <h3>PAN Correction</h3>
+            <p>नाम, जन्मतिथि और अन्य विवरण में सुधार की जानकारी।</p>
+            <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📥</span>
+            <h3>e-PAN डाउनलोड</h3>
+            <p>उपलब्ध आधिकारिक सुविधा से e-PAN प्राप्त करने की जानकारी।</p>
+            <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CERTIFICATES -->
+      <div class="service-category">
+        <h2>📄 प्रमाण पत्र सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>💰</span>
+            <h3>आय प्रमाण पत्र</h3>
+            <p>आय प्रमाण पत्र के आवेदन की जानकारी और सहायता।</p>
+            <p><strong>संभावित दस्तावेज:</strong> पहचान, पता और आय संबंधी प्रमाण।</p>
+            <a href="https://mpedistrict.gov.in/" target="_blank" rel="noopener">MP e-District ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📜</span>
+            <h3>जाति प्रमाण पत्र</h3>
+            <p>जाति प्रमाण पत्र आवेदन की जानकारी।</p>
+            <p><strong>संभावित दस्तावेज:</strong> पहचान, पता और निर्धारित जाति संबंधी प्रमाण।</p>
+            <a href="https://mpedistrict.gov.in/" target="_blank" rel="noopener">MP e-District ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>🏡</span>
+            <h3>निवास प्रमाण पत्र</h3>
+            <p>निवास प्रमाण पत्र की प्रक्रिया और आवेदन सहायता।</p>
+            <p><strong>संभावित दस्तावेज:</strong> पहचान और निवास का प्रमाण।</p>
+            <a href="https://mpedistrict.gov.in/" target="_blank" rel="noopener">MP e-District ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📑</span>
+            <h3>जन्म एवं मृत्यु प्रमाण पत्र</h3>
+            <p>जन्म और मृत्यु प्रमाण पत्र से संबंधित जानकारी।</p>
+            <a href="https://mpedistrict.gov.in/" target="_blank" rel="noopener">MP e-District ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- VOTER -->
+      <div class="service-category">
+        <h2>🗳️ Voter ID सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>🗳️</span>
+            <h3>नया Voter ID</h3>
+            <p>मतदाता सूची में नाम जुड़वाने की जानकारी।</p>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">Election Commission ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>✏️</span>
+            <h3>Voter ID Correction</h3>
+            <p>मतदाता विवरण में सुधार की जानकारी।</p>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">आधिकारिक पोर्टल ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- FARMER -->
+      <div class="service-category">
+        <h2>🌾 किसान सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>🌾</span>
+            <h3>PM Kisan</h3>
+            <p>योजना, पात्रता, लाभार्थी स्थिति और आवेदन की जानकारी।</p>
+            <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">PM Kisan पोर्टल ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>👨‍🌾</span>
+            <h3>किसान पंजीकरण</h3>
+            <p>किसान पंजीकरण और संबंधित सेवाओं की जानकारी।</p>
+            <a href="https://mp.gov.in/" target="_blank" rel="noopener">MP Government ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="service-category">
+        <h2>🎓 शिक्षा एवं छात्र सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>🎓</span>
+            <h3>छात्रवृत्ति</h3>
+            <p>छात्रवृत्ति योजनाओं और आवेदन की जानकारी।</p>
+            <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">National Scholarship Portal ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📚</span>
+            <h3>परीक्षा परिणाम</h3>
+            <p>विभिन्न परीक्षाओं के रिजल्ट की जानकारी।</p>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📝</span>
+            <h3>एडमिशन फॉर्म</h3>
+            <p>कॉलेज और अन्य प्रवेश प्रक्रियाओं की जानकारी।</p>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener">आधिकारिक जानकारी ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- JOBS -->
+      <div class="service-category">
+        <h2>💼 रोजगार सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>💼</span>
+            <h3>सरकारी नौकरी</h3>
+            <p>नई सरकारी भर्ती और आवेदन की जानकारी।</p>
+            <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service ↗</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>🎫</span>
+            <h3>Admit Card</h3>
+            <p>परीक्षा प्रवेश पत्र की जानकारी और आधिकारिक लिंक।</p>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- OTHER SERVICES -->
+      <div class="service-category">
+        <h2>🖨️ अन्य डिजिटल सेवाएँ</h2>
+        <div class="service-grid">
+
+          <article class="service-card service-item">
+            <span>🖨️</span>
+            <h3>प्रिंट एवं स्कैन</h3>
+            <p>दस्तावेज प्रिंट, स्कैन और PDF बनाने की सुविधा।</p>
+            <a href="https://wa.me/918770024568">जानकारी के लिए संपर्क करें</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>📋</span>
+            <h3>ऑनलाइन फॉर्म सहायता</h3>
+            <p>विभिन्न ऑनलाइन फॉर्म भरने में सहायता।</p>
+            <a href="https://wa.me/918770024568">WhatsApp पर संपर्क करें</a>
+          </article>
+
+          <article class="service-card service-item">
+            <span>🏢</span>
+            <h3>Udyam Registration</h3>
+            <p>MSME पंजीकरण की जानकारी और सहायता।</p>
+            <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">आधिकारिक Udyam पोर्टल ↗</a>
+          </article>
+
+        </div>
+      </div>
+
+      <p id="noServices" hidden>आपकी खोज से मिलती-जुलती कोई सेवा नहीं मिली।</p>
+
+    </section>
+
+    <!-- IMPORTANT NOTICE -->
+    <section class="section">
+      <div class="notice-box">
+        <h3>महत्वपूर्ण सूचना</h3>
+        <p>
+          यह एक स्वतंत्र डिजिटल सेवा सहायता पोर्टल है,
+          सरकारी विभाग की आधिकारिक वेबसाइट नहीं।
+          सरकारी सेवाओं की उपलब्धता, पात्रता, शुल्क और दस्तावेज
+          संबंधित आधिकारिक पोर्टल से सत्यापित करें।
+          आधार जैसी सेवाओं के लिए केवल अधिकृत प्रक्रिया और केंद्र
+          का उपयोग करें। किसी भी सेवा का आवेदन सरकारी नियमों
+          और आवश्यक अनुमति के अनुसार ही किया जाएगा।
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="tracking-section">
+      <h2>किसी सेवा के लिए सहायता चाहिए?</h2>
+      <p>अपनी जरूरत बताने के लिए WhatsApp पर संपर्क करें।</p>
+      <a href="https://wa.me/918770024568"
+         class="whatsapp-btn"
+         target="_blank"
+         rel="noopener">WhatsApp करें</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <h2>DIGITAL SEVA HUB</h2>
+    <p>आपकी डिजिटल सेवाएँ, अब ऑनलाइन।</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.
+    </p>
+
+    <small>यह किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं है।</small>
+  </footer>
+
+  <a class="floating-whatsapp"
+     href="https://wa.me/918770024568"
+     target="_blank"
+     rel="noopener"
+     aria-label="WhatsApp पर संपर्क करें">☏</a>
+
+  <script src="app.js"></script>
+
+  <!-- Service Search -->
+  <script>
+    const searchInput = document.getElementById("serviceSearch");
+    const serviceItems = document.querySelectorAll(".service-item");
+    const noServices = document.getElementById("noServices");
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        const searchText = this.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        serviceItems.forEach(function (item) {
+          const matches = item.textContent.toLowerCase().includes(searchText);
+          item.hidden = !matches;
+          if (matches) visibleCount++;
+        });
+
+        document.querySelectorAll(".service-category").forEach(function (category) {
+          const visibleItems = category.querySelectorAll(".service-item:not([hidden])");
+          category.hidden = visibleItems.length === 0;
+        });
+
+        noServices.hidden = visibleCount !== 0;
+      });
+    }
+  </script>
+
+</body>
+</html>
