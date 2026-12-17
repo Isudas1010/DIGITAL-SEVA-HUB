@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard | DIGITAL SEVA HUB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .employee-layout {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+    }
+
+    .employee-sidebar {
+      background: #0b2850;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      height: fit-content;
+    }
+
+    .employee-sidebar h2 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .employee-sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 7px;
+      margin: 5px 0;
+    }
+
+    .employee-sidebar a:hover {
+      background: #168447;
+    }
+
+    .employee-main { min-width: 0; }
+
+    .employee-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .employee-heading h1 {
+      font-size: 25px;
+      margin: 0;
+    }
+
+    .employee-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .employee-card, .employee-section {
+      background: white;
+      border: 1px solid #e5e7eb;
+      padding: 17px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #00000008;
+    }
+
+    .employee-card p {
+      color: #64748b;
+      margin: 5px 0;
+    }
+
+    .employee-card h2 {
+      color: #0b2850;
+      margin: 5px 0;
+    }
+
+    .employee-section h2 {
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    .employee-table-wrap { overflow-x: auto; }
+
+    .employee-table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+    }
+
+    .employee-table th,
+    .employee-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .employee-table th { background: #f1f5f9; }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #fff4dc;
+      color: #8a5700;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .employee-note {
+      background: #fff7e8;
+      border-left: 4px solid #f58220;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .employee-form {
+      display: grid;
+      gap: 12px;
+      max-width: 600px;
+    }
+
+    .employee-form input,
+    .employee-form select,
+    .employee-form textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .employee-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .employee-action {
+      display: block;
+      text-decoration: none;
+      color: #0b2850;
+      background: #f1f5f9;
+      padding: 14px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .employee-action:hover { background: #e0f2e9; }
+
+    @media(max-width: 850px) {
+      .employee-layout { grid-template-columns: 1fr; }
+      .employee-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+      }
+      .employee-sidebar h2 { grid-column: 1 / -1; }
+      .employee-stats { grid-template-columns: repeat(2, 1fr); }
+      .employee-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 420px) {
+      .employee-actions { grid-template-columns: 1fr; }
+      .employee-heading h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">DIGITAL SEVA HUB</a>
+    <p>Employee Management Panel</p>
+  </div>
+</header>
+
+<div class="employee-layout">
+
+  <aside class="employee-sidebar">
+    <h2>🧑‍💻 Employee Panel</h2>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#mytasks">📋 My Tasks</a>
+    <a href="#applications">📝 Applications</a>
+    <a href="#documents">📁 Documents</a>
+    <a href="#updates">🔄 Update Status</a>
+    <a href="#history">📊 Work History</a>
+    <a href="#profile">👤 My Profile</a>
+    <a href="index.html">🌐 Visit Website</a>
+    <a href="login.html">🚪 Login Page</a>
+  </aside>
+
+  <main class="employee-main">
+
+    <div class="employee-heading" id="dashboard">
+      <div>
+        <h1>Welcome, Employee 👋</h1>
+        <p>DIGITAL SEVA HUB Work Dashboard</p>
+      </div>
+      <button type="button" onclick="demoMessage()">My Profile</button>
+    </div>
+
+    <div class="employee-note">
+      <strong>Demo Mode:</strong> यह पेज अभी Database से जुड़ा नहीं है।
+      नीचे दिए गए आँकड़े केवल उदाहरण हैं।
+    </div>
+
+    <section class="employee-stats">
+      <div class="employee-card">
+        <p>Assigned Tasks</p>
+        <h2>12</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+
+      <div class="employee-card">
+        <p>Pending Work</p>
+        <h2>05</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+
+      <div class="employee-card">
+        <p>Processing</p>
+        <h2>04</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+
+      <div class="employee-card">
+        <p>Completed</p>
+        <h2>03</h2>
+        <small>Demo आंकड़ा</small>
+      </div>
+    </section>
+
+    <section class="employee-section" id="mytasks">
+      <h2>📋 My Assigned Tasks</h2>
+
+      <div class="employee-table-wrap">
+        <table class="employee-table">
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>DSH-2026-00001</td>
+              <td>Customer 1</td>
+              <td>PAN Card</td>
+              <td>20-12-2026</td>
+              <td><span class="status">Under Review</span></td>
+            </tr>
+
+            <tr>
+              <td>DSH-2026-00002</td>
+              <td>Customer 2</td>
+              <td>Income Certificate</td>
+              <td>21-12-2026</td>
+              <td><span class="status">Processing</span></td>
+            </tr>
+
+            <tr>
+              <td>DSH-2026-00003</td>
+              <td>Customer 3</td>
+              <td>Online Form</td>
+              <td>22-12-2026</td>
+              <td><span class="status">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="employee-section" id="applications">
+      <h2>📝 Application Management</h2>
+      <p>आपको सौंपे गए ग्राहकों के आवेदन देखने के लिए।</p>
+
+      <div class="employee-actions">
+        <a class="employee-action" href="track.html">आवेदन ट्रैक करें</a>
+        <a class="employee-action" href="#" onclick="demoMessage();return false;">Pending Applications</a>
+        <a class="employee-action" href="#" onclick="demoMessage();return false;">Completed Applications</a>
+      </div>
+    </section>
+
+    <section class="employee-section" id="documents">
+      <h2>📁 Document Verification</h2>
+      <p>आवेदन में जमा दस्तावेजों की जाँच के लिए।</p>
+
+      <ul>
+        <li>दस्तावेज स्पष्ट और पढ़ने योग्य हैं या नहीं।</li>
+        <li>आवेदन में जानकारी दस्तावेजों से मेल खाती है या नहीं।</li>
+        <li>जरूरी दस्तावेज पूरे हैं या नहीं।</li>
+      </ul>
+
+      <button type="button" onclick="demoMessage()">Documents Check करें</button>
+      <p><small>अभी कोई वास्तविक दस्तावेज अपलोड या सत्यापित नहीं होता।</small></p>
+    </section>
+
+    <section class="employee-section" id="updates">
+      <h2>🔄 Application Status Update</h2>
+      <p>यह फॉर्म अभी केवल Demo है। बदलाव Database में सेव नहीं होंगे।</p>
+
+      <form class="employee-form" onsubmit="updateDemo(event)">
+        <label for="tracking">Tracking ID</label>
+        <input id="tracking" type="text" placeholder="उदाहरण: DSH-2026-00001" required>
+
+        <label for="newStatus">नया Status चुनें</label>
+        <select id="newStatus" required>
+          <option value="">Status चुनें</option>
+          <option>Under Review</option>
+          <option>Documents Required</option>
+          <option>Processing</option>
+          <option>Completed</option>
+          <option>Rejected</option>
+        </select>
+
+        <label for="employeeRemark">Employee Remark</label>
+        <textarea id="employeeRemark" rows="4" placeholder="आवेदन के बारे में जानकारी लिखें"></textarea>
+
+        <button type="submit">Update Status (Demo)</button>
+      </form>
+    </section>
+
+    <section class="employee-section" id="history">
+      <h2>📊 My Work History</h2>
+      <p>आपके द्वारा पूरे किए गए कार्यों की सूची।</p>
+      <button type="button" onclick="demoMessage()">Work History देखें</button>
+    </section>
+
+    <section class="employee-section" id="profile">
+      <h2>👤 My Employee Profile</h2>
+      <p><strong>Employee Name:</strong> Demo Employee</p>
+      <p><strong>Department:</strong> Digital Services</p>
+      <p><strong>Role:</strong> Employee</p>
+      <p><strong>Account Status:</strong> Demo</p>
+      <button type="button" onclick="demoMessage()">Profile Edit करें</button>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> DIGITAL SEVA HUB. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+  function demoMessage() {
+    alert("यह सुविधा अभी Demo Mode में है। Database और Employee Login जोड़ने के बाद चालू होगी।");
+  }
+
+  function updateDemo(event) {
+    event.preventDefault();
+
+    const tracking = document.getElementById("tracking").value.trim();
+    const status = document.getElementById("newStatus").value;
+
+    if (!tracking || !status) {
+      alert("कृपया Tracking ID और Status भरें।");
+      return;
+    }
+
+    alert(
+      "Demo Update सफल!\n\nTracking ID: " + tracking +
+      "\nStatus: " + status +
+      "\n\nध्यान दें: यह बदलाव Database में सेव नहीं हुआ है।"
+    );
+
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>
